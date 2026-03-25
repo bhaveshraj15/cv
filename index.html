@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavesh Raj — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:       #1a1a1a;
+      --muted:     #5a5a5a;
+      --faint:     #9a9a9a;
+      --rule:      #e0e0e0;
+      --accent:    #1d4ed8;
+      --accent-lt: #eff6ff;
+      --bg:        #fafaf8;
+      --card:      #ffffff;
+      --serif:     'DM Serif Display', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* HEADER */
+    header {
+      padding: 56px 0 36px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+    }
+
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    header h1 span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .contact-block a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-block a:hover { text-decoration: underline; }
+
+    /* SECTIONS */
+    section { margin-bottom: 44px; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .profile-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* ENTRIES */
+    .entry { margin-bottom: 30px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .entry-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+
+    .entry-date {
+      font-size: 0.78rem;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.bullets li {
+      padding-left: 18px;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+
+    ul.bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-block {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .skill-block h4 {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 7px;
+    }
+
+    .skill-block p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* EDUCATION */
+    .edu-entry {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+    .edu-entry:last-child { border-bottom: none; }
+
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .edu-inst {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .edu-detail {
+      font-size: 0.78rem;
+      color: var(--faint);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+
+    .edu-year {
+      font-size: 0.78rem;
+      color: var(--faint);
+      text-align: right;
+      white-space: nowrap;
+      padding-top: 3px;
+    }
+
+    /* LANGUAGES */
+    .lang-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .lang-pill {
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lang-pill.strong {
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.76rem;
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* DOWNLOAD BUTTON */
+    .download-bar {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 22px;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+    }
+
+    .btn-download:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(29,78,216,0.28);
+    }
+
+    .btn-download:active { transform: translateY(0); }
+
+    .btn-download svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .page { padding: 0; max-width: 100%; }
+      header { padding: 16px 0 12px; margin-bottom: 24px; }
+      section { margin-bottom: 20px; }
+      .download-bar { display: none !important; }
+      .skill-block { break-inside: avoid; }
+      .entry { break-inside: avoid; }
+      .edu-entry { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+
+    @media (max-width: 600px) {
+      header { grid-template-columns: 1fr; }
+      .contact-block { align-items: flex-start; }
+      .entry-header { grid-template-columns: 1fr; }
+      .edu-entry { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Bhavesh Raj
+      <span>M.Sc. Computational Sciences in Engineering · TU Braunschweig</span>
+    </h1>
+    <div class="contact-block">
+      <span>+49 1551-0836-048</span>
+      <a href="mailto:de.bhaveshraj@gmail.com">de.bhaveshraj@gmail.com</a>
+      <span>Braunschweig, Germany</span>
+      <a href="https://www.linkedin.com/in/bhaveshraj15" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/bhaveshraj15" target="_blank">GitHub ↗</a>
+    </div>
+  </header>
+
+  <!-- PROFILE -->
+  <section>
+    <div class="section-label">Profile</div>
+    <p class="profile-text">
+      Mechanical Engineering graduate with 4 years of industry experience in hydraulic
+      design and pump development, currently pursuing M.Sc. in Computational Sciences
+      in Engineering at TU Braunschweig. Bridges engineering design and scientific
+      computation across CFD, Lattice Boltzmann Methods, turbulence modelling, machine
+      learning, and embedded control systems.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section>
+    <div class="section-label">Education</div>
+
+    <div class="edu-entry">
+      <div>
+        <div class="edu-degree">M.Sc. Computational Sciences in Engineering (CSE)</div>
+        <div class="edu-inst">Technische Universitat Braunschweig, Germany</div>
+        <div class="edu-detail">Turbulence Modelling · Lattice Boltzmann Methods · Machine Learning in CFD · Data Science in Fluid Mechanics (POD, DMD, SVD) · Multidisciplinary Optimization · Scientific Software Engineering</div>
+      </div>
+      <div class="edu-year">Oct 2024<br>Present</div>
+    </div>
+
+    <div class="edu-entry">
+      <div>
+        <div class="edu-degree">B.E. Mechanical Engineering</div>
+        <div class="edu-inst">Government Engineering College, Bharuch, India</div>
+        <div class="edu-detail">CPI 7.48 (69.8%) · CGPA 7.58 (70.8%)</div>
+      </div>
+      <div class="edu-year">2020</div>
+    </div>
+  </section>
+
+  <!-- STUDENT ASSISTANT -->
+  <section>
+    <div class="section-label">Student Assistant</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Hiwi — Wind Wall Control System</span>
+        <span class="entry-date">June 2025 – Present</span>
+      </div>
+      <div class="entry-sub">Institut fur Stromungsmechanik (ISM), TU Braunschweig</div>
+      <ul class="bullets">
+        <li>Contributing to development of a modular wind wall for generating configurable flow profiles, gusts, and vortices using a propeller matrix</li>
+        <li>Designed end-to-end control architecture: Raspberry Pi 5 (Python, SPI) as master with Pico 2 slaves (C, PWM) for individual propeller actuation</li>
+        <li>Migrated system from ESP-NOW to SPI protocol, resolving latency and reliability issues; designed for plug-and-play matrix expansion</li>
+        <li>Developed PyQt GUI for interactive fan selection and custom flow profile generation</li>
+        <li>Managed codebase using Git for version control across iterative development cycles</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ACADEMIC PROJECTS -->
+  <section>
+    <div class="section-label">Academic Projects</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">LBM Flow Simulation over Bluff Body</span>
+        <span class="entry-date">Winter 2025–26</span>
+      </div>
+      <div class="entry-sub">Lattice Boltzmann Methods — Exam Project · TU Braunschweig</div>
+      <ul class="bullets">
+        <li>Developed a D2Q9 BGK LBM solver in C with Python bindings; implemented delayed bounce-back with inlet/outflow boundary conditions</li>
+        <li>Analysed CL/CD ratio across three Reynolds numbers; performed mesh convergence via diffusive scaling; delivered scientific report</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Gaussian Process Surrogate Model for Certification-by-Simulation</span>
+        <span class="entry-date">Winter 2025–26</span>
+      </div>
+      <div class="entry-sub">Machine Learning in CFD — Exam Project · TU Braunschweig</div>
+      <ul class="bullets">
+        <li>Built GPR surrogate model (RBF kernel, scikit-learn) on ~2000 OpenFOAM icing simulations; full pipeline in PyTorch</li>
+        <li>Demonstrated 50–60% fewer simulations achieves equivalent predictive credibility; scientific report and oral presentation</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INDUSTRY EXPERIENCE -->
+  <section>
+    <div class="section-label">Industry Experience</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Hydraulic Design Engineer</span>
+        <span class="entry-date">Apr 2022 – Sept 2024</span>
+      </div>
+      <div class="entry-sub">India Technology Centre, ITT Corporation, India</div>
+      <ul class="bullets">
+        <li>Developed pump hydraulics for BB1, BB2, BB3, OH, and axial product lines within a global hydraulic engineering team</li>
+        <li>Led impeller and volute redesign for BB2 series targeting hydraulic efficiency improvements</li>
+        <li>Executed complete hydraulic assembly redesign for BB1 series within defined frame size constraints to support new series development</li>
+        <li>Designed impeller geometries in CF-Turbo; exported to PTC Creo for solid model generation</li>
+        <li>Coordinated with CFD team running ANSYS CFX simulations; familiar with simulation-to-design feedback cycle</li>
+        <li>Delivered VAVE outcomes: weight reduction and component rationalisation across BB-series product lines</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Engineer – Design</span>
+        <span class="entry-date">Sept 2021 – Mar 2022</span>
+      </div>
+      <div class="entry-sub">India Technology Centre, Xylem Water Solutions, India</div>
+      <ul class="bullets">
+        <li>Converted legacy Bell & Gossett drawings to parametric 3D CAD models in PTC Creo; maintained release-ready drawing standards</li>
+        <li>Managed model versions and drawing releases using PTC Windchill PDM for engineering change workflows</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Design Apprentice Trainee</span>
+        <span class="entry-date">Sept 2020 – Sept 2021</span>
+      </div>
+      <div class="entry-sub">India Technology Centre, ITT Corporation, India</div>
+      <ul class="bullets">
+        <li>Produced GA drawings and maintained BOMs for twin screw and multi-phase screw pump assemblies using Autodesk CAD and Pro Alpha ERP</li>
+        <li>Designed piping systems for high-pressure screw pump configurations to customer specifications</li>
+        <li>Contributed to new pump series development under strict assembly and manufacturing interchangeability constraints — redesigned internal components while preserving all external frame dimensions and interface points</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- UNDERGRAD PROJECTS -->
+  <section>
+    <div class="section-label">Undergraduate Projects</div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Thermo-Fluid Analysis of Fin-and-Tube HEX with Vortex Generator</span>
+        <span class="entry-date">Aug–Dec 2019</span>
+      </div>
+      <div class="entry-sub">GEC Bharuch — Semester 7, team of 4</div>
+      <ul class="bullets">
+        <li>Conducted parametric ANSYS Fluent numerical study on heat exchanger performance enhancement using vortex generators</li>
+        <li>Evaluated 4 vortex generator geometries at 3 angles of attack in both upstream and downstream tube positions</li>
+        <li>Assessed heat transfer using Nusselt number and friction factor across multiple Reynolds number regimes</li>
+        <li>Analysed Nusselt-to-friction factor trade-off to identify optimal configuration for combined thermal-hydraulic performance</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Flow Analysis of Tube Subdivision</span>
+        <span class="entry-date">Dec 2018–Apr 2019</span>
+      </div>
+      <div class="entry-sub">GEC Bharuch — Semester 6, team of 4</div>
+      <ul class="bullets">
+        <li>Simulated turbulent-to-laminar flow transition using internal tube subdivisions as porous-media analogues in ANSYS Fluent</li>
+        <li>Investigated the minimum subdivision count required to dissipate upstream turbulence and achieve laminar downstream flow</li>
+        <li>Characterised downstream flow regime as a function of subdivision count across varying inlet Reynolds numbers</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h4>Simulation & CAD</h4>
+        <p>PTC Creo · ANSYS Fluent · ANSYS CFX · CF-Turbo · Autodesk Inventor · Creo Simulate · OpenFOAM (familiar)</p>
+      </div>
+      <div class="skill-block">
+        <h4>Programming</h4>
+        <p>Python · C · MATLAB · PyTorch · scikit-learn · PyQt</p>
+      </div>
+      <div class="skill-block">
+        <h4>Embedded Systems</h4>
+        <p>Raspberry Pi 5 · Pico 2 · SPI · PWM · ESP / ESP-NOW</p>
+      </div>
+      <div class="skill-block">
+        <h4>PDM & Workflow</h4>
+        <p>PTC Windchill · Pro Alpha ERP</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section>
+    <div class="section-label">Languages</div>
+    <div class="lang-row">
+      <span class="lang-pill strong">English — Proficient</span>
+      <span class="lang-pill">German — B2 in progress</span>
+      <span class="lang-pill strong">Hindi — Native</span>
+      <span class="lang-pill strong">Gujarati — Native</span>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD BUTTON -->
+  <div class="download-bar">
+    <button class="btn-download" onclick="window.print()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download PDF
+    </button>
+  </div>
+
+  <footer>
+    <span>All information is true and correct to the best of my knowledge and belief. — Bhavesh Raj</span>
+    <span>Last updated: March 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
