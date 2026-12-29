@@ -293,13 +293,19 @@
 
     /* PRINT STYLES */
     @media print {
+      html { font-size: 13.5px; }
       body { background: #fff; font-size: 12px; }
       .page { padding: 0; max-width: 100%; }
       header { padding: 16px 0 12px; margin-bottom: 24px; }
       section { margin-bottom: 20px; }
       .download-bar { display: none !important; }
       .skill-block { break-inside: avoid; }
-      .entry { break-inside: avoid; }
+      .section-label { break-after: avoid; margin-bottom: 10px; }
+      .entry { break-inside: avoid; margin-bottom: 14px; }
+      .profile-text { font-size: 0.95rem; line-height: 1.55; max-width: none; }
+      ul.bullets li { margin-bottom: 2px; line-height: 1.45; }
+      .edu-entry { padding: 8px 0; }
+      footer { margin-top: 20px; }
       .edu-entry { break-inside: avoid; }
       a { color: inherit; text-decoration: none; }
     }
@@ -332,23 +338,22 @@
   <section>
     <div class="section-label">Profile</div>
     <p class="profile-text">
-      Mechanical Engineering graduate with 4 years of industry experience in hydraulic
-      design and pump development, currently pursuing M.Sc. in Computational Sciences
-      in Engineering at TU Braunschweig. Bridges engineering design and scientific
-      computation across CFD, Lattice Boltzmann Methods, turbulence modelling, machine
-      learning, and embedded control systems.
+      Mechanical engineer with 4 years of industrial experience in hydraulic design and
+      pump development, currently pursuing an M.Sc. in Computational Sciences in
+      Engineering. Research work covers reduced-order and surrogate modelling of unsteady
+      and wall-bounded flows with deep learning, lattice Boltzmann simulation, and embedded
+      control of an aerodynamic test facility.
     </p>
   </section>
 
   <!-- EDUCATION -->
   <section>
     <div class="section-label">Education</div>
-
     <div class="edu-entry">
       <div>
         <div class="edu-degree">M.Sc. Computational Sciences in Engineering (CSE)</div>
-        <div class="edu-inst">Technische Universitat Braunschweig, Germany</div>
-        <div class="edu-detail">Turbulence Modelling · Lattice Boltzmann Methods · Machine Learning in CFD · Data Science in Fluid Mechanics (POD, DMD, SVD) · Multidisciplinary Optimization · Scientific Software Engineering</div>
+        <div class="edu-inst">Technische Universität Braunschweig, Germany</div>
+        <div class="edu-detail">Turbulence Modelling · Lattice Boltzmann Methods · Machine Learning in CFD · Data Science in Fluid Mechanics (POD, DMD, SVD) · Finite Volume Method · Pattern Recognition · Scientific Software Engineering</div>
       </div>
       <div class="edu-year">Oct 2024<br>Present</div>
     </div>
@@ -357,7 +362,6 @@
       <div>
         <div class="edu-degree">B.E. Mechanical Engineering</div>
         <div class="edu-inst">Government Engineering College, Bharuch, India</div>
-        <div class="edu-detail">CPI 7.48 (69.8%) · CGPA 7.58 (70.8%)</div>
       </div>
       <div class="edu-year">2020</div>
     </div>
@@ -368,33 +372,45 @@
     <div class="section-label">Student Assistant</div>
     <div class="entry">
       <div class="entry-header">
-        <span class="entry-title">Hiwi — Wind Wall Control System</span>
-        <span class="entry-date">June 2025 – Present</span>
+        <span class="entry-title">Student Research Assistant (HiWi) — Wind Wall Control System</span>
+        <span class="entry-date">June 2025 – Oct 2026</span>
       </div>
-      <div class="entry-sub">Institut fur Stromungsmechanik (ISM), TU Braunschweig</div>
+      <div class="entry-sub">Institut für Strömungsmechanik (ISM), TU Braunschweig</div>
       <ul class="bullets">
-        <li>Contributing to development of a modular wind wall for generating configurable flow profiles, gusts, and vortices using a propeller matrix</li>
-        <li>Designed end-to-end control architecture: Raspberry Pi 5 (Python, SPI) as master with Pico 2 slaves (C, PWM) for individual propeller actuation</li>
-        <li>Migrated system from ESP-NOW to SPI protocol, resolving latency and reliability issues; designed for plug-and-play matrix expansion</li>
-        <li>Developed PyQt GUI for interactive fan selection and custom flow profile generation</li>
-        <li>Managed codebase using Git for version control across iterative development cycles</li>
+        <li>Contributed to a modular wind wall (6×6 fan array) that generates configurable velocity profiles, gusts and vortical flow structures for aerodynamic research</li>
+        <li>Designed the distributed control architecture: Raspberry Pi 5 as SPI master (Python) and Pico 2 microcontrollers (C) for individual PWM actuation of each fan</li>
+        <li>Migrated inter-controller communication from wireless ESP-NOW to an SPI bus, resolving latency and reliability issues</li>
+        <li>Developed a PyQt graphical interface for fan selection and prescription of custom flow profiles; maintained the codebase under Git version control</li>
       </ul>
     </div>
   </section>
 
-  <!-- ACADEMIC PROJECTS -->
+  <!-- RESEARCH AND ACADEMIC PROJECTS -->
   <section>
-    <div class="section-label">Academic Projects</div>
+    <div class="section-label">Research and Academic Projects</div>
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Reduced-Order Model of the Cylinder Wake across Reynolds Numbers</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <div class="entry-sub">PyTorch, β-VAE, transformer, LSTM, POD, DMD · Manuscript in preparation</div>
+      <ul class="bullets">
+        <li>Developed a nonlinear reduced-order model coupling a β-variational autoencoder with a latent-space transformer, trained across a range of Reynolds numbers and evaluated on unseen ones</li>
+        <li>Benchmarked against LSTM, POD-based and Hankel DMD models; inferred the Reynolds number from the input window by kernel ridge regression</li>
+        <li>Generated the dataset by extending a C++/pybind11 lattice Boltzmann course code with OpenMP parallelisation and a sponge layer; validated at Re = 100 against published values</li>
+      </ul>
+    </div>
 
     <div class="entry">
       <div class="entry-header">
-        <span class="entry-title">LBM Flow Simulation over Bluff Body</span>
-        <span class="entry-date">Winter 2025–26</span>
+        <span class="entry-title">Near-Wall Velocity Estimation from Wall Shear Stress (AIAA Fluids Challenge 3.2)</span>
+        <span class="entry-date">2026</span>
       </div>
-      <div class="entry-sub">Lattice Boltzmann Methods — Exam Project · TU Braunschweig</div>
+      <div class="entry-sub">Studienarbeit, TU Braunschweig · PyTorch, SLURM, HDF5, turbulent boundary layer DNS</div>
       <ul class="bullets">
-        <li>Developed a D2Q9 BGK LBM solver in C with Python bindings; implemented delayed bounce-back with inlet/outflow boundary conditions</li>
-        <li>Analysed CL/CD ratio across three Reynolds numbers; performed mesh convergence via diffusive scaling; delivered scientific report</li>
+        <li>Conducted a controlled ablation study of 20 fully convolutional networks to isolate the influence of kernel size, network depth and activation function</li>
+        <li>Achieved a normalised error of 0.18 to 0.28, versus 0.68 for linear stochastic estimation (random validation split); assessed transfer to DNS snapshots at lower Reynolds numbers</li>
+        <li>Trained on NVIDIA A100 GPUs with checkpoint/resume; implemented a restartable SLURM job to extract training planes from three-dimensional DNS fields</li>
       </ul>
     </div>
 
@@ -405,8 +421,20 @@
       </div>
       <div class="entry-sub">Machine Learning in CFD — Exam Project · TU Braunschweig</div>
       <ul class="bullets">
-        <li>Built GPR surrogate model (RBF kernel, scikit-learn) on ~2000 OpenFOAM icing simulations; full pipeline in PyTorch</li>
-        <li>Demonstrated 50–60% fewer simulations achieves equivalent predictive credibility; scientific report and oral presentation</li>
+        <li>Constructed a Gaussian process regression surrogate (RBF kernel) on a dataset of ~1000 OpenFOAM icing simulations, using scikit-learn and PyTorch</li>
+        <li>Demonstrated by MSE analysis over incremental training subsets that 50–60% less data retains equivalent predictive credibility; documented in a report and oral presentation</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Lattice Boltzmann Simulation of Bluff-Body Flow</span>
+        <span class="entry-date">Winter 2025–26</span>
+      </div>
+      <div class="entry-sub">Lattice Boltzmann Methods — Exam Project · TU Braunschweig</div>
+      <ul class="bullets">
+        <li>Simulated bluff-body flow with a D2Q9 BGK lattice Boltzmann code in C with Python bindings, applying delayed bounce-back wall and inlet/outflow boundary conditions</li>
+        <li>Quantified the lift-to-drag ratio (C<sub>L</sub>/C<sub>D</sub>) at three Reynolds numbers; verified grid convergence under diffusive scaling and documented the results in a scientific report</li>
       </ul>
     </div>
   </section>
@@ -414,7 +442,6 @@
   <!-- INDUSTRY EXPERIENCE -->
   <section>
     <div class="section-label">Industry Experience</div>
-
     <div class="entry">
       <div class="entry-header">
         <span class="entry-title">Hydraulic Design Engineer</span>
@@ -422,12 +449,12 @@
       </div>
       <div class="entry-sub">India Technology Centre, ITT Corporation, India</div>
       <ul class="bullets">
-        <li>Developed pump hydraulics for BB1, BB2, BB3, OH, and axial product lines within a global hydraulic engineering team</li>
-        <li>Led impeller and volute redesign for BB2 series targeting hydraulic efficiency improvements</li>
-        <li>Executed complete hydraulic assembly redesign for BB1 series within defined frame size constraints to support new series development</li>
-        <li>Designed impeller geometries in CF-Turbo; exported to PTC Creo for solid model generation</li>
-        <li>Coordinated with CFD team running ANSYS CFX simulations; familiar with simulation-to-design feedback cycle</li>
-        <li>Delivered VAVE outcomes: weight reduction and component rationalisation across BB-series product lines</li>
+        <li>Developed pump hydraulics for between-bearings (BB1, BB2, BB3), overhung (OH) and axial product lines within a global hydraulic engineering team</li>
+        <li>Led the hydraulic redesign of impeller and volute for the BB2 series with the objective of increasing hydraulic efficiency</li>
+        <li>Executed the complete hydraulic redesign of the BB1 assembly under prescribed frame-size constraints</li>
+        <li>Designed impeller geometries in CF-Turbo and generated the corresponding solid models in PTC Creo</li>
+        <li>Collaborated with the CFD team (ANSYS CFX) to translate simulation results into hydraulic design iterations</li>
+        <li>Contributed to weight reduction and part rationalisation across the BB product lines through value analysis/value engineering (VAVE)</li>
       </ul>
     </div>
 
@@ -438,8 +465,7 @@
       </div>
       <div class="entry-sub">India Technology Centre, Xylem Water Solutions, India</div>
       <ul class="bullets">
-        <li>Converted legacy Bell & Gossett drawings to parametric 3D CAD models in PTC Creo; maintained release-ready drawing standards</li>
-        <li>Managed model versions and drawing releases using PTC Windchill PDM for engineering change workflows</li>
+        <li>Converted legacy Bell &amp; Gossett drawings into parametric 3D CAD models in PTC Creo; managed engineering releases in PTC Windchill PDM</li>
       </ul>
     </div>
 
@@ -450,9 +476,8 @@
       </div>
       <div class="entry-sub">India Technology Centre, ITT Corporation, India</div>
       <ul class="bullets">
-        <li>Produced GA drawings and maintained BOMs for twin screw and multi-phase screw pump assemblies using Autodesk CAD and Pro Alpha ERP</li>
-        <li>Designed piping systems for high-pressure screw pump configurations to customer specifications</li>
-        <li>Contributed to new pump series development under strict assembly and manufacturing interchangeability constraints — redesigned internal components while preserving all external frame dimensions and interface points</li>
+        <li>Prepared general arrangement drawings and bills of materials for twin-screw and multiphase screw pump assemblies (Autodesk CAD, Pro Alpha ERP)</li>
+        <li>Designed piping systems for high-pressure screw pumps to customer specifications</li>
       </ul>
     </div>
   </section>
@@ -460,31 +485,25 @@
   <!-- UNDERGRAD PROJECTS -->
   <section>
     <div class="section-label">Undergraduate Projects</div>
-
     <div class="entry">
       <div class="entry-header">
-        <span class="entry-title">Thermo-Fluid Analysis of Fin-and-Tube HEX with Vortex Generator</span>
+        <span class="entry-title">Thermo-Fluid Analysis of a Fin-and-Tube Heat Exchanger with Vortex Generators</span>
         <span class="entry-date">Aug–Dec 2019</span>
       </div>
       <div class="entry-sub">GEC Bharuch — Semester 7, team of 4</div>
       <ul class="bullets">
-        <li>Conducted parametric ANSYS Fluent numerical study on heat exchanger performance enhancement using vortex generators</li>
-        <li>Evaluated 4 vortex generator geometries at 3 angles of attack in both upstream and downstream tube positions</li>
-        <li>Assessed heat transfer using Nusselt number and friction factor across multiple Reynolds number regimes</li>
-        <li>Analysed Nusselt-to-friction factor trade-off to identify optimal configuration for combined thermal-hydraulic performance</li>
+        <li>Parametric ANSYS Fluent study of 4 vortex generator geometries at 3 angles of attack, evaluating heat transfer enhancement (Nusselt number) against pressure loss (friction factor)</li>
       </ul>
     </div>
 
     <div class="entry">
       <div class="entry-header">
-        <span class="entry-title">Flow Analysis of Tube Subdivision</span>
-        <span class="entry-date">Dec 2018–Apr 2019</span>
+        <span class="entry-title">Numerical Analysis of Flow in a Subdivided Tube</span>
+        <span class="entry-date">Dec 2018 – Apr 2019</span>
       </div>
       <div class="entry-sub">GEC Bharuch — Semester 6, team of 4</div>
       <ul class="bullets">
-        <li>Simulated turbulent-to-laminar flow transition using internal tube subdivisions as porous-media analogues in ANSYS Fluent</li>
-        <li>Investigated the minimum subdivision count required to dissipate upstream turbulence and achieve laminar downstream flow</li>
-        <li>Characterised downstream flow regime as a function of subdivision count across varying inlet Reynolds numbers</li>
+        <li>Simulated the turbulent-to-laminar transition of internal flow in a subdivided tube over a range of inlet Reynolds numbers in ANSYS Fluent</li>
       </ul>
     </div>
   </section>
@@ -494,20 +513,24 @@
     <div class="section-label">Skills</div>
     <div class="skills-grid">
       <div class="skill-block">
-        <h4>Simulation & CAD</h4>
-        <p>PTC Creo · ANSYS Fluent · ANSYS CFX · CF-Turbo · Autodesk Inventor · Creo Simulate · OpenFOAM (familiar)</p>
+        <h4>Machine Learning &amp; Data-Driven Modelling</h4>
+        <p>PyTorch · scikit-learn · VAEs · transformers · CNNs · LSTMs · Gaussian processes · POD · DMD</p>
       </div>
       <div class="skill-block">
-        <h4>Programming</h4>
-        <p>Python · C · MATLAB · PyTorch · scikit-learn · PyQt</p>
+        <h4>Simulation &amp; Numerical Methods</h4>
+        <p>OpenFOAM · ANSYS Fluent · ANSYS CFX · lattice Boltzmann methods · finite volume method · RANS turbulence modelling</p>
+      </div>
+      <div class="skill-block">
+        <h4>Programming &amp; Scientific Computing</h4>
+        <p>Python (NumPy, Matplotlib, h5py, PyQt) · C · MATLAB · Git · Linux · SLURM</p>
+      </div>
+      <div class="skill-block">
+        <h4>CAD &amp; Data Management</h4>
+        <p>CF-Turbo · PTC Creo · Creo Simulate · Autodesk Inventor · PTC Windchill · Pro Alpha ERP</p>
       </div>
       <div class="skill-block">
         <h4>Embedded Systems</h4>
-        <p>Raspberry Pi 5 · Pico 2 · SPI · PWM · ESP / ESP-NOW</p>
-      </div>
-      <div class="skill-block">
-        <h4>PDM & Workflow</h4>
-        <p>PTC Windchill · Pro Alpha ERP</p>
+        <p>Raspberry Pi 5 · Pico 2 · SPI · PWM · ESP-NOW</p>
       </div>
     </div>
   </section>
@@ -537,7 +560,7 @@
 
   <footer>
     <span>All information is true and correct to the best of my knowledge and belief. — Bhavesh Raj</span>
-    <span>Last updated: March 2026</span>
+    <span>Last updated: December 2026</span>
   </footer>
 
 </div>
